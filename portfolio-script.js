@@ -30,6 +30,80 @@ const observer = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
+// Automation project video carousel
+const automationMedia = document.querySelector('.automation-media');
+if (automationMedia) {
+    const videos = Array.from(automationMedia.querySelectorAll('.automation-video'));
+    const counter = automationMedia.querySelector('.automation-counter');
+    const toggleButton = automationMedia.querySelector('.automation-toggle');
+    const toggleIcon = toggleButton.querySelector('i');
+    const status = automationMedia.querySelector('.automation-status');
+    let currentVideo = 0;
+
+    function updatePlaybackControl(video) {
+        const isPlaying = !video.paused && !video.ended;
+        toggleIcon.className = isPlaying ? 'fas fa-pause' : 'fas fa-play';
+        toggleButton.setAttribute('aria-label', `${isPlaying ? 'Pause' : 'Play'} simulation video`);
+    }
+
+    function playVideo(video) {
+        status.textContent = '';
+        video.play().catch(error => {
+            updatePlaybackControl(video);
+            status.textContent = error.name === 'NotAllowedError'
+                ? 'Press play to start the simulation.'
+                : 'Unable to play this simulation video.';
+        });
+    }
+
+    function showAutomationVideo(index) {
+        currentVideo = (index + videos.length) % videos.length;
+
+        videos.forEach((video, videoIndex) => {
+            const active = videoIndex === currentVideo;
+            video.classList.toggle('active', active);
+            if (active) {
+                playVideo(video);
+            } else {
+                video.pause();
+            }
+        });
+
+        counter.textContent = `${currentVideo + 1} / ${videos.length}`;
+    }
+
+    automationMedia.querySelector('.automation-prev').addEventListener('click', () => {
+        showAutomationVideo(currentVideo - 1);
+    });
+
+    automationMedia.querySelector('.automation-next').addEventListener('click', () => {
+        showAutomationVideo(currentVideo + 1);
+    });
+
+    toggleButton.addEventListener('click', () => {
+        const video = videos[currentVideo];
+        if (video.paused || video.ended) {
+            playVideo(video);
+        } else {
+            video.pause();
+        }
+    });
+
+    videos.forEach(video => {
+        video.addEventListener('play', () => updatePlaybackControl(video));
+        video.addEventListener('pause', () => updatePlaybackControl(video));
+        video.addEventListener('ended', () => updatePlaybackControl(video));
+        video.addEventListener('error', () => {
+            if (video === videos[currentVideo]) {
+                status.textContent = 'Unable to load this simulation video.';
+                updatePlaybackControl(video);
+            }
+        });
+    });
+
+    showAutomationVideo(0);
+}
+
 // Form submission
 function handleSubmit(e) {
     e.preventDefault();

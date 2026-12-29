@@ -230,7 +230,7 @@
             </div>
             <div class="project-card reveal">
                 <div class="project-image">
-                    <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=600&h=400&fit=crop" alt="3D Gripper FEA">
+                    <img src="resources\Gripper_FEA.png" alt="3D Gripper FEA">
                     <div class="project-overlay">
                         <div class="project-links">
                             <a href="#" class="project-link" title="View Code"><i class="fab fa-github"></i></a>
@@ -251,14 +251,26 @@
                 </div>
             </div>
             <div class="project-card reveal">
-                <div class="project-image">
-                    <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&h=400&fit=crop" alt="Automation System">
-                    <div class="project-overlay">
-                        <div class="project-links">
-                            <a href="#" class="project-link" title="View Code"><i class="fab fa-github"></i></a>
-                            <a href="#" class="project-link" title="Live Demo"><i class="fas fa-external-link-alt"></i></a>
-                        </div>
+                <div class="project-image automation-media">
+                    <video class="automation-video active" muted loop playsinline controls preload="metadata" aria-label="CoppeliaSim robot track simulation">
+                        <source src="resources/CoppeliaSim Edu - Robot4 - rendering_ 2 ms (8.0 fps) - SIMULATION STOPPED 2026-07-27 10-10-10.mp4" type="video/mp4">
+                    </video>
+                    <video class="automation-video" muted loop playsinline controls preload="metadata" aria-label="CoppeliaSim robot track simulation">
+                        <source src="resources/CoppeliaSim Edu - Robot4 - rendering_ 2 ms (8.0 fps) - SIMULATION STOPPED 2026-07-27 11-46-50.mp4" type="video/mp4">
+                    </video>
+                    <div class="automation-media-controls" aria-label="Simulation video controls">
+                        <button type="button" class="automation-prev" aria-label="Previous simulation video">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button type="button" class="automation-toggle" aria-label="Play simulation video">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <span class="automation-counter">1 / 2</span>
+                        <button type="button" class="automation-next" aria-label="Next simulation video">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
                     </div>
+                    <span class="automation-status" role="status" aria-live="polite"></span>
                 </div>
                 <div class="project-content">
                     <span class="project-category">Embedded Systems</span>
