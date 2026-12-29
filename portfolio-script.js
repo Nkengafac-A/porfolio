@@ -107,15 +107,19 @@ if (automationMedia) {
 // Form submission
 function handleSubmit(e) {
     e.preventDefault();
-    const btn = e.target.querySelector('.form-submit');
-    const originalText = btn.innerHTML;
-    btn.innerHTML = '<i class="fas fa-check"></i> Message Sent!';
-    btn.style.background = 'linear-gradient(135deg, #22c55e, #16a34a)';
-    setTimeout(() => {
-        btn.innerHTML = originalText;
-        btn.style.background = '';
-        e.target.reset();
-    }, 3000);
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    const subject = formData.get('subject').trim();
+    const body = [
+        `Name: ${formData.get('name').trim()}`,
+        `Email: ${formData.get('email').trim()}`,
+        '',
+        formData.get('message').trim()
+    ].join('\n');
+    const mailto = `mailto:agebohnkengafac@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    form.querySelector('.form-status').textContent = 'Opening your email app. Review and send the draft there.';
+    window.location.href = mailto;
 }
 
 // Canvas Animation - Circuit/Network Pattern
